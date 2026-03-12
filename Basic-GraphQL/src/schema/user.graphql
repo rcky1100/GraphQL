@@ -1,0 +1,30 @@
+type User {
+  id: ID!
+  email: String!
+  gender: Gender!
+}
+enum Gender {
+  MALE
+  FEMALE
+  NO_BINARY
+  OTHER
+}
+input CreateUserInput {
+  email: String!
+  password: String!
+  gender: Gender!
+}
+input UpdateUserInput {
+  id: ID!
+  email: String
+  password: String
+}
+type Query {
+  users: [User]
+  user(id: ID!): User
+}
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(input: UpdateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+}

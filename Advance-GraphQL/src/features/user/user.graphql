@@ -1,0 +1,46 @@
+scalar Email
+
+type User {
+  id: ID!
+  email: Email!
+  gender: Gender!
+}
+enum Gender {
+  MALE
+  FEMALE
+  NO_BINARY
+  OTHER
+}
+input CreateUserInput {
+  email: Email!
+  password: String!
+  gender: Gender!
+}
+input UpdateUserInput {
+  id: ID!
+  email: Email
+  password: String
+}
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+type UserConnection {
+  users: [User!]!
+  pageInfo: PageInfo!
+}
+type Query {
+  users: [User]
+  user(id: ID!): User
+  me: User
+  pagenatedUsers(take: Int, after: ID): UserConnection!
+}
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(input: UpdateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+}
+
+type Subscription {
+  userCreated: User!
+}
